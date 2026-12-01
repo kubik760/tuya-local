@@ -1,0 +1,81 @@
+name: Towel radiator thermostat
+products:
+  - id: zl4savbos57wxdvm
+    name: circle
+    manufacturer: RIO
+    model: RIO WiFi (SmartLife)
+entities:
+  - entity: climate
+    dps:
+      - id: 1
+        type: boolean
+        name: hvac_mode
+        mapping:
+          - dps_val: true
+            value: heat
+          - dps_val: false
+            value: "off"
+      - id: 2
+        type: integer
+        name: temperature
+        unit: C
+        range:
+          min: 7
+          max: 30
+      - id: 4
+        type: string
+        name: preset_mode
+        mapping:
+          - dps_val: comfort
+            value: comfort
+          - dps_val: eco
+            value: eco
+          - dps_val: antifreezin
+            value: away
+          - dps_val: weekprogram
+            value: program
+  - entity: select
+    name: Boost
+    icon: "mdi:rocket-launch"
+    dps:
+      - id: 106
+        type: string
+        name: option
+        mapping:
+          - dps_val: "0"
+            value: "Off"
+          - dps_val: "60"
+            value: 60 min
+          - dps_val: "120"
+            value: 120 min
+          - dps_val: "180"
+            value: 180 min
+          - dps_val: "240"
+            value: 240 min
+  - entity: sensor
+    name: Boost remaining
+    class: duration
+    icon: "mdi:timer-sand"
+    dps:
+      - id: 112
+        type: integer
+        name: sensor
+        unit: min
+  - entity: lock
+    translation_key: child_lock
+    category: config
+    dps:
+      - id: 7
+        type: boolean
+        name: lock
+  - entity: binary_sensor
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 21
+        type: integer
+        name: sensor
+        mapping:
+          - dps_val: 0
+            value: false
+          - value: true
